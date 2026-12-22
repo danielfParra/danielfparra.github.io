@@ -7,11 +7,12 @@ colors:
   surface-raised: "#1a1d1a"
   ink: "#ebe9e2"
   ink-muted: "#a8a69d"
-  ink-faint: "#66645d"
+  ink-faint: "#7d7a71"
   rule: "#ebe9e214"
   rule-strong: "#ebe9e22e"
   accent-mint: "#7ce3b5"
   accent-ink: "#0b0c0a"
+  warm: "#e8b489"
 typography:
   display:
     fontFamily: "Google Sans Flex, Inter, ui-sans-serif, system-ui, sans-serif"
@@ -52,7 +53,7 @@ spacing:
   sm: "14px"
   md: "32px"
   lg: "72px"
-  section: "120px"
+  section: "80px"
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
@@ -87,7 +88,7 @@ components:
 
 This is an economist's observation log kept in low light. The page is a near-black
 field (`#0b0c0a`); a single luminous minty-green (`#7ce3b5`) is the ink reserved for
-findings — the one thing that glows. A high-contrast serif (Google Sans Flex) plays
+findings — the one thing that glows. A soft display sans (Google Sans Flex) plays
 the part of wall text and headlines; Inter carries the prose; Geist Mono is the
 margin note, the catalog label, the timestamp. The result reads as studious and
 precise, but the warm bone-white text (`#ebe9e2`, not a clinical white) and the
@@ -108,7 +109,7 @@ here are curated specimens, not rows in a table.
 
 **Key Characteristics:**
 - Near-black ground; one mint accent used sparingly as "the finding"
-- Three-family type system: serif display, Inter body, mono labels
+- Three-family type system: sans display (Google Sans Flex), Inter body, mono labels
 - Flat surfaces, tonal layering, hairline rules — no card shadows
 - Tactile, responsive motion with a single decelerating ease
 - Warm-neutral ink, not clinical white; calm density, never cramped
@@ -125,6 +126,10 @@ and the restraint, not in the background hue.
   open paper, primary-button hover, link hovers, the breathing brand dot. It glows
   (`box-shadow: 0 0 12px`) on the brand mark. Its rarity is the entire point.
 
+### Atmosphere
+- **Lamp Amber** (`#e8b489`, `--warm`): Low-opacity radial glow (11–13%) behind the
+  hero and the contact footer. Atmosphere only — never text, borders, or controls.
+
 ### Neutral
 - **Page Black** (`#0b0c0a`): The body ground. Also the ink color *on* the mint
   (buttons, selection), so the accent reads as lit paper.
@@ -134,8 +139,9 @@ and the restraint, not in the background hue.
 - **Bone Ink** (`#ebe9e2`): Primary text. Deliberately warm off-white, not `#fff`.
 - **Muted Ink** (`#a8a69d`): Secondary text, ledes, author lines. Passes 4.5:1 on
   Page Black; do not push lighter.
-- **Faint Ink** (`#66645d`): Mono labels, eyebrows, captions, disabled states. For
-  large/label text only — never for body-size prose.
+- **Faint Ink** (`#7d7a71`): Mono labels, eyebrows, captions, disabled states. Holds
+  4.5:1 on Page Black only; on Surface or Surface Raised use Muted Ink. Do not go
+  darker, and never use it for body-size prose.
 - **Rule** (`#ebe9e214`, ~8% bone) and **Rule Strong** (`#ebe9e22e`, ~18% bone):
   Hairline dividers and pill borders. The structural grammar of the page.
 
@@ -153,10 +159,10 @@ warmth is what keeps a dark, serious page from feeling clinical.
 **Body Font:** Inter
 **Label/Mono Font:** Geist Mono
 
-**Character:** A contrast pairing, not a blend — a soft, high-contrast variable
-serif for voice against a neutral grotesque for reading, with a true monospace for
-machine-precise labels. The serif's light-weight italics (rendered as upright
-`font-style: normal`, weight 300, in mint) are the signature emphasis move.
+**Character:** A contrast pairing, not a blend — a soft variable display sans
+for voice against a neutral grotesque for reading, with a true monospace for
+machine-precise labels. Its light weight (upright, 300, in mint) is the signature
+emphasis move. The CSS token is still named `--serif`; the face is not a serif.
 
 ### Hierarchy
 - **Display** (500, `clamp(72px, 9vw, 136px)`, line-height 0.92, tracking -0.05em):
@@ -167,11 +173,11 @@ machine-precise labels. The serif's light-weight italics (rendered as upright
   and CV-column headings. Shifts to mint on hover/open.
 - **Body** (400, 15px, line-height 1.55): Default prose. Ledes step up to 17–19px.
   Abstracts cap around 65–75ch (`max-width` ~820px).
-- **Label** (500, 11px, tracking 0.14–0.18em, UPPERCASE): Mono eyebrows, section
-  numbers (`§ 02`), meta, captions, button text. Short strings only.
+- **Label** (500, 11px, tracking 0.14–0.18em, UPPERCASE): Mono eyebrows,
+  meta, captions, button text. Short strings only.
 
 ### Named Rules
-**The Mint Emphasis Rule.** Emphasis inside serif headings and abstracts is done by
+**The Mint Emphasis Rule.** Emphasis inside display headings and abstracts is done by
 dropping to weight 300 and switching to Signal Mint — never by italic slant, never
 by bold. `<em>` is restyled to `font-style: normal`.
 
@@ -208,8 +214,8 @@ with motion or the mint, and pressables confirm the press.
 ### Chips / Pills
 - **Style:** Transparent, Rule Strong hairline border, Muted Ink mono text, pill
   shape, with a tiny leading dot.
-- **State:** On hover the border and text go Signal Mint and the leading dot lights.
-  Skill/CV pills lift `translateY(-1px)`; they are non-interactive (cursor default).
+- **State:** None. Chips and pills are labels, not controls, so they do not react to
+  hover. If one becomes a link, give it the mint hover then.
 
 ### Cards / Containers
 - **Corner Style:** Sharp — `2px` radius (the "plate" corner), not rounded cards.
@@ -221,17 +227,27 @@ with motion or the mint, and pressables confirm the press.
 
 ### Navigation
 - **Style:** Fixed top bar, `backdrop-filter: blur(20px)` over a 70% Page Black mix,
-  Rule bottom border; shrinks padding on scroll.
+  Rule bottom border; background deepens to 90% and the border strengthens on scroll.
 - **Links:** Mono 12px, Muted Ink, pill-shaped; hover/active fill to Surface and the
   active link grows a Signal Mint dot before its label. Driven by a scroll-spy
-  `IntersectionObserver`. Hidden below 960px.
+  `IntersectionObserver`. Below 960px they collapse into a menu button.
+- **Phones:** At 640px and below the brand subtitle is hidden so the bar keeps one row;
+  at 350px and below the CTA is hidden too (Contact stays in the menu).
+
+### Responsive & Touch
+- **Breakpoints:** 960px (single column, menu button), 640px (one contact card per
+  row, email breaks before the `@`), 350px (narrowest header).
+- **Touch targets:** 44px minimum for the nav CTA, menu button and paper links at 960px
+  and below, or on any coarse pointer.
 
 ### Research Paper (signature component)
 The defining pattern: each paper is a row that **unfolds** to its abstract. Closed,
-it shows number, title, hook, venue/year, and a `+` toggle. On open it animates via
+it shows a bullet, title, hook, venue/year, and a `+` toggle. On open it animates via
 `grid-template-rows: 0fr → 1fr` (true-height, GPU-friendly — never `max-height`),
 a Signal Mint scale-bar grows down the left edge (`transform: scaleY`), and the `+`
-rotates 45° into a `×`. This is the system's thesis in one component: a curated
+rotates 45° into a `×`. The title is an `h4` holding the real `<button>` that carries
+`aria-expanded`; the whole row is clickable. Closed bodies are `visibility: hidden`
+so their links stay out of the tab order. This is the system's thesis in one component: a curated
 specimen that invites a closer look.
 
 ## 6. Do's and Don'ts
@@ -240,11 +256,12 @@ specimen that invites a closer look.
 - **Do** keep Signal Mint to ≤10% of any screen — findings and the one primary
   action only (The One Green Rule).
 - **Do** set body text in Bone Ink (`#ebe9e2`), never pure white (The Warm-White Rule).
-- **Do** emphasize by dropping to serif weight 300 + mint, never italic or bold.
+- **Do** emphasize by dropping to display weight 300 + mint, never italic or bold.
 - **Do** convey depth with tonal surfaces and hairline rules; keep surfaces flat.
 - **Do** name transition properties and give pressables `scale(0.97)` on `:active`.
-- **Do** honor `prefers-reduced-motion`: entrances resolve instantly, looping
-  decoration (marquee, breathing dots) stops.
+- **Do** honor `prefers-reduced-motion`: entrances resolve instantly with no
+  delay, looping decoration (breathing dots, scroll cue) stops, movement goes, and
+  short colour fades stay.
 - **Do** animate the paper open with `grid-template-rows`, not `max-height`.
 
 ### Don't:

@@ -7,19 +7,19 @@
 <meta name="theme-color" content="#0b0c0a">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="author" content="Daniel Parra">
-<meta name="description" content="Daniel Parra's personal website. Information about his research, cv, and contact. WZB and Berlin School of Economics.">
+<meta name="description" content="Experiments on lying, corruption, and the cost of honesty. Research, CV, and contact for Daniel F. Parra, Assistant Professor at PU Javeriana.">
 <meta name="keywords" content="WZB, Berlin, experimental, econ, economics, Javeriana">
 <link rel="canonical" href="https://danielfparra.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danielfparra.github.io/">
 <meta property="og:title" content="Daniel F. Parra — Behavioral & Experimental Economist">
 <meta property="og:description" content="Experiments on lying, corruption, and the cost of honesty. Research, CV, and contact for Daniel F. Parra, Assistant Professor at PU Javeriana.">
-<meta property="og:image" content="https://danielfparra.github.io/assets/img/bg/dark_pic_hero.png">
+<meta property="og:image" content="https://danielfparra.github.io/assets/img/bg/portrait-1200.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Danielf_Parra">
 <meta name="twitter:title" content="Daniel F. Parra — Behavioral & Experimental Economist">
 <meta name="twitter:description" content="Experiments on lying, corruption, and the cost of honesty. Research, CV, and contact.">
-<meta name="twitter:image" content="https://danielfparra.github.io/assets/img/bg/dark_pic_hero.png">
+<meta name="twitter:image" content="https://danielfparra.github.io/assets/img/bg/portrait-1200.jpg">
 <link rel="shortcut icon" href="assets/img/logo_white.png" type="image/x-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -58,6 +58,7 @@
   a{color:inherit;text-decoration:none}
   ::selection{background:var(--accent);color:var(--accent-ink)}
   a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  #main:focus{outline:none}  /* skip-link target: takes focus, needs no ring */
   .skip-link{position:fixed;left:16px;top:16px;z-index:60;background:var(--accent);color:var(--accent-ink);font-family:var(--mono);font-size:12px;padding:10px 16px;border-radius:100px;transform:translateY(-160%);transition:transform .2s var(--ease-out)}
   .skip-link:focus-visible{transform:translateY(0)}
   .nav-toggle{display:none}
@@ -115,10 +116,8 @@
   @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
   .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;opacity:0;animation:fadeUp 1s var(--ease-out) .9s forwards}
-  .chip{font-family:var(--mono);font-size:11px;padding:7px 13px;border:1px solid var(--rule-strong);border-radius:100px;color:var(--ink-2);letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px;transition:border-color .2s,color .2s}
-  .chip:hover{border-color:var(--accent);color:var(--accent)}
-  .chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink-3);transition:background .2s}
-  .chip:hover::before{background:var(--accent)}
+  .chip{font-family:var(--mono);font-size:11px;padding:7px 13px;border:1px solid var(--rule-strong);border-radius:100px;color:var(--ink-2);letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px}
+  .chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink-3)}
 
   .hero-actions{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp 1s var(--ease-out) 1.05s forwards;margin-bottom:28px}
 
@@ -146,6 +145,7 @@
   /* Portrait — moody, square crop with glow */
   .portrait-wrap{position:relative;opacity:0;animation:fadeUp 1.2s var(--ease-out) .8s forwards;aspect-ratio:4/5;max-width:480px;justify-self:end;width:100%}
   .portrait{position:absolute;inset:0;overflow:hidden;border-radius:2px;background:#000}
+  .portrait picture{display:contents}
   .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:contrast(1.05) saturate(.95)}
   /* Accent frame corners */
   .portrait-frame{position:absolute;inset:-1px;pointer-events:none}
@@ -169,6 +169,7 @@
   /* ─── APPROACH (Methods) ─────────────────────────────────── */
   section{padding:80px 32px;max-width:1400px;margin:0 auto;scroll-margin-top:80px;position:relative}
   .section-label{display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--ink-3);margin-bottom:32px}
+  h2.section-label{font-weight:400;line-height:inherit;max-width:none}
   .section-label .line{flex:1;height:1px;background:var(--rule-strong)}
   h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,5.5vw,76px);line-height:1.0;letter-spacing:-.03em;margin-bottom:24px;max-width:900px}
   h2 em{font-style:normal;font-weight:300;color:var(--accent)}
@@ -184,14 +185,13 @@
   .method h3 em{font-style:normal;font-weight:300;color:var(--accent)}
   .method p{font-size:14px;line-height:1.65;color:var(--ink-2);max-width:280px}
   .method-tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px}
-  .method-tags span{font-family:var(--mono);font-size:10px;color:var(--ink-3);padding:4px 10px;background:var(--bg-2);border-radius:100px;letter-spacing:.04em}
+  .method-tags span{font-family:var(--mono);font-size:10px;color:var(--ink-2);padding:4px 10px;background:var(--bg-2);border-radius:100px;letter-spacing:.04em}
   .method:hover .method-tags span{background:var(--bg-3)}
 
   /* ─── RESEARCH ───────────────────────────────────────────── */
   .research-head{margin-bottom:56px}
 
-  .group-sep{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);padding:28px 0 16px;border-bottom:1px solid var(--rule-strong);margin-top:24px}
-  .group-sep:first-of-type{margin-top:0}
+  .group-sep{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);padding:28px 0 16px;border-bottom:1px solid var(--rule-strong);margin-top:24px}
 
   .paper{border-bottom:1px solid var(--rule);cursor:pointer;transition:background .25s;position:relative}
   .paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .3s}
@@ -204,6 +204,7 @@
   .p-num{font-size:18px;line-height:1;color:var(--ink-3);transition:color .3s}
   .paper:hover .p-num,.paper.open .p-num{color:var(--accent)}
   .p-title{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+  .p-trigger{display:block;width:100%;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit;text-wrap:inherit;background:none;border:0;cursor:inherit}
   .p-title em{font-style:normal;font-weight:300}
   .paper:hover .p-title{color:var(--accent)}
   .p-hook{margin-top:8px;font-size:14px;color:var(--ink-2);max-width:640px;line-height:1.5}
@@ -216,7 +217,9 @@
 
   .p-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease-out);padding:0 24px 0 112px;cursor:auto}
   .paper.open .p-body{grid-template-rows:1fr;padding-bottom:32px}
-  .p-body-inner{overflow:hidden;min-height:0}
+  /* visibility keeps closed links out of the tab order; it flips after the close finishes */
+  .p-body-inner{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .4s}
+  .paper.open .p-body-inner{visibility:visible;transition-delay:0s}
   .p-authors{font-size:13px;color:var(--ink-3);margin-bottom:16px;font-style:italic}
   .p-authors a{color:var(--ink-2);border-bottom:1px dotted var(--ink-3)}
   .p-abstract{font-size:16px;line-height:1.75;color:var(--ink-2);max-width:820px;margin-bottom:24px}
@@ -243,15 +246,15 @@
   .pill-row{display:flex;flex-wrap:wrap;gap:6px}
   .pill-group + .pill-group{margin-top:18px}
   .pill-sublabel{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
-  .pill{font-family:var(--mono);font-size:11px;padding:9px 14px;border:1px solid var(--rule-strong);border-radius:100px;color:var(--ink-2);transition:border-color .2s,color .2s,transform .2s;letter-spacing:.02em;cursor:default}
-  .pill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-  .pill .note{opacity:.7;margin-left:6px}
+  .pill{font-family:var(--mono);font-size:11px;padding:9px 14px;border:1px solid var(--rule-strong);border-radius:100px;color:var(--ink-2);letter-spacing:.02em;cursor:default}
+  .pill .note{margin-left:6px}
 
   /* ─── CONTACT / FOOTER ──────────────────────────────────── */
   footer{border-top:1px solid var(--rule-strong);padding:80px 32px 48px;max-width:1400px;margin:80px auto 0;scroll-margin-top:80px;background:radial-gradient(55% 75% at 82% 6%, color-mix(in oklab, var(--warm) 11%, transparent) 0%, transparent 60%)}
   .foot-head{font-family:var(--serif);font-size:clamp(30px,4vw,54px);letter-spacing:-.025em;line-height:1.1;margin-bottom:40px;max-width:780px;font-weight:500}
   .foot-head em{font-style:normal;font-weight:300;color:var(--accent)}
   .foot-head a{color:var(--ink);border-bottom:2px solid transparent;transition:border-color .2s}
+  footer wbr{display:none}
   .foot-head a:hover{border-color:var(--accent);color:var(--accent)}
 
   .foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-strong);border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden;margin-bottom:56px}
@@ -291,23 +294,49 @@
     .scroll-cue{display:none}
   }
 
+  /* Phones: one contact card per row, single-row header, email breaks before the @ */
+  @media (max-width:640px){
+    .brand small{display:none}
+    .foot-grid{grid-template-columns:minmax(0,1fr)}
+    .foot-grid .value svg{display:none}  /* hover-only arrow; it was squeezing the email */
+    .foot-head a,.foot-grid .value{overflow-wrap:anywhere}
+    footer wbr{display:inline}
+  }
+  /* Narrowest screens: Contact stays in the menu, so the header keeps one row */
+  @media (max-width:350px){
+    .nav-tools .cta-nav{display:none}
+    .foot-head{font-size:27px}  /* fits the email name on one line */
+  }
+
+  /* 44px touch targets */
+  @media (max-width:960px),(pointer:coarse){
+    .cta-nav,.p-links a{display:inline-flex;align-items:center;min-height:44px}
+    .nav-toggle{width:44px;height:44px}
+  }
+
   /* Touch devices fire :hover on tap and it sticks — drop movement hovers */
   @media (hover:none){
-    .cta-nav:hover,.btn:hover,.chip:hover,.method:hover,.pill:hover,
+    .cta-nav:hover,.btn:hover,.method:hover,
     .foot-grid > a:hover,.p-links a:hover{transform:none}
     .cv-item:hover{transform:none}
   }
 
-  /* Reduced motion: keep fades/colors, strip movement & looping decoration */
+  /* Reduced motion: content is there at once, nothing travels, colour fades stay */
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
     *,*::before,*::after{
       animation-duration:.01ms!important;
+      animation-delay:0s!important;
       animation-iteration-count:1!important;
-      transition-duration:.01ms!important;
-      scroll-behavior:auto!important;
     }
     .scroll-cue .line::after,.brand-dot,.hero-kicker .pulse,
     .portrait-badge .dot,.foot-bottom .dot{animation:none!important}
+    .skip-link,.cta-nav,.paper::before,.p-body,.p-body-inner,.cv-item{transition:none}
+    .btn,.hero-mail,.hero-socials a,.p-toggle,.p-links a,.foot-grid > a,.foot-grid .value svg{
+      transition:color .2s,background-color .2s,border-color .2s,opacity .2s;
+    }
+    .cta-nav:hover,.btn:hover,.hero-mail:hover,.hero-socials a:hover,.p-links a:hover,
+    .cv-item:hover,.foot-grid > a:hover,.foot-grid .value svg{transform:none}
   }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DFNKM9X8RY"></script>
@@ -319,7 +348,7 @@
 </script></head>
 <body data-theme="dark" data-cc-id="cc-1">
 
-<a href="#home" class="skip-link">Skip to content</a>
+<a href="#main" class="skip-link">Skip to content</a>
 
 <nav class="top">
   <a href="#home" class="brand"><span class="brand-dot"></span><b>Daniel F. Parra</b><small>· Behavioral &amp; Experimental Economics</small></a>
@@ -338,6 +367,7 @@
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 <section id="home" class="hero">
   <div class="hero-grid-bg"></div>
   <div class="hero-copy">
@@ -382,7 +412,11 @@
   <div class="portrait-wrap">
     <div class="portrait-tag"><span>Plate 01</span><span><b>●</b> On view</span></div>
     <div class="portrait">
-      <img src="assets/img/bg/dark_pic_hero.png" alt="Portrait of Daniel F. Parra, behavioral and experimental economist, in low light" fetchpriority="high" decoding="async">
+      <picture>
+        <!-- square photo cropped to 4:5, so it renders about 1.26x the frame width -->
+        <source type="image/webp" sizes="(max-width:960px) calc(126vw - 50px), 605px" srcset="assets/img/bg/portrait-640.webp 640w, assets/img/bg/portrait-960.webp 960w, assets/img/bg/portrait-1280.webp 1280w, assets/img/bg/portrait-1576.webp 1576w">
+        <img src="assets/img/bg/portrait-1200.jpg" alt="Portrait of Daniel F. Parra, behavioral and experimental economist, in low light" fetchpriority="high" decoding="async">
+      </picture>
     </div>
     <div class="portrait-frame"></div>
     <div class="portrait-badge"><span class="dot"></span>Bogotá · 4.71°N</div>
@@ -423,23 +457,23 @@
 </section>
 
 <section id="research">
-  <div class="section-label">Research<span class="line"></span></div>
+  <h2 class="section-label">Research<span class="line"></span></h2>
   <div class="research-head">
     <p class="section-intro">Each paper expands to the full abstract, authorship, and links to the working paper, publication, and press coverage.</p>
   </div>
 
-  <div class="group-sep"><span>Working Papers</span></div>
+  <h3 class="group-sep">Working Papers</h3>
   <article class="paper">
     <div class="p-head">
       <span class="p-num">•</span>
       <div>
-        <div class="p-title">Intentions versus Outcomes: The Effect of Corruption on Tax Evasion</div>
+        <h4 class="p-title"><button class="p-trigger" type="button" aria-expanded="false" aria-controls="paper-body-1">Intentions versus Outcomes: The Effect of Corruption on Tax Evasion</button></h4>
         <div class="p-hook">Neither the odds nor the intent of corruption is enough to move tax compliance.</div>
       </div>
       <div class="p-meta"><span class="year">2025</span><span class="venue">Submitted</span><span>Online experiment</span></div>
       <div class="p-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2v8M2 6h8"></path></svg></div>
     </div>
-    <div class="p-body"><div class="p-body-inner">
+    <div class="p-body" id="paper-body-1"><div class="p-body-inner">
       <p class="p-authors">with Yuliet Verbel</p>
       <p class="p-abstract">This paper studies the impact of corruption on tax evasion through an experimental study. Participants decide how much of their earned income to report after learning whether there is a high or low probability of being matched with a corrupt public official who misappropriates tax revenues. We find that an environment with a high probability of being matched with a corrupt public official <em>does not significantly increase tax evasion</em> compared to a low-probability environment. To test whether intentions matter, we introduce two additional conditions where the probability of being matched with a corrupt public official remains high or low, but the misappropriation is determined by random assignment rather than an official's deliberate choice. Under these conditions, we find no evidence that the <em>intentionality</em> of corruption affects tax evasion behavior. These results identify the conditions under which neither the probability nor the intentionality of corruption is sufficient to affect compliance: when harm is indirect, beliefs are objective, and there is no strategic interaction between taxpayers and officials. We also find that tax evaders and compliers report differing social norms across all treatments, though whether these differences reflect pre-existing beliefs or post-hoc rationalization remains an open question.</p>
       </div>
@@ -450,13 +484,13 @@
     <div class="p-head">
       <span class="p-num">•</span>
       <div>
-        <div class="p-title">Coding Open-ended Responses with Large Language Models: Evidence from Three Economic Experiments</div>
+        <h4 class="p-title"><button class="p-trigger" type="button" aria-expanded="false" aria-controls="paper-body-2">Coding Open-ended Responses with Large Language Models: Evidence from Three Economic Experiments</button></h4>
         <div class="p-hook">GPT, Claude &amp; Gemini code experimental text reliably, but only when categories are explicit.</div>
       </div>
       <div class="p-meta"><span class="year">2026</span><span class="venue">SSRN Working Paper</span><span>LLM · methods</span></div>
       <div class="p-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2v8M2 6h8"></path></svg></div>
     </div>
-    <div class="p-body"><div class="p-body-inner">
+    <div class="p-body" id="paper-body-2"><div class="p-body-inner">
       <p class="p-authors">with Sophia Aristizabal</p>
       <p class="p-abstract">Can large language models (LLMs) reliably code open-ended responses and free-form communication in experimental economics? We apply three LLMs (GPT, Claude, and Gemini) under alternative prompt designs and temperature settings to data from three published experiments that differ in coding structure, textual ambiguity, and the role of communication. In a trust game targeting explicit commitment language, all three models achieve strong agreement with human benchmarks (Cohen's κ &gt; 0.80) and replicate the finding that promise-making predicts cooperation. In thematic coding of explanations for self- versus peer-reported AI use, LLMs recover the dominant category but <em>over-identify rare inductively derived categories by a factor of three to five</em>. In multi-label coding of coordination-game chat, agreement is weaker and downstream regressions do not replicate consistently, with some coefficients reversing sign. Model choice and temperature are not first-order determinants of performance. The primary constraint is the <em>structural fit between the coding scheme and LLM capabilities</em>: LLMs succeed when categories are deductively defined and explicitly marked in the text, and fail when coding relies on pragmatic inference or inductively derived themes. These findings have direct implications for measurement reliability and analytical transparency in experimental research that uses coded text.</p>
       <div class="p-links"><a href="https://ssrn.com/abstract=6805398">Working Paper <span>↗</span></a></div>
@@ -464,19 +498,19 @@
     </div>
   </article>
 
-  <div class="group-sep"><span>Publications</span></div>
+  <h3 class="group-sep">Publications</h3>
 
   <article class="paper">
     <div class="p-head">
       <span class="p-num">•</span>
       <div>
-        <div class="p-title">The impact of Lying Aversion and Prosocial Lies on Cheating</div>
+        <h4 class="p-title"><button class="p-trigger" type="button" aria-expanded="false" aria-controls="paper-body-3">The impact of Lying Aversion and Prosocial Lies on Cheating</button></h4>
         <div class="p-hook">Prosocial motives outweigh lying aversion, but only when your lie <em>helps</em> someone.</div>
       </div>
       <div class="p-meta"><span class="year">2026</span><span class="venue">Experimental Economics</span><span>Lab experiment</span></div>
       <div class="p-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2v8M2 6h8"></path></svg></div>
     </div>
-    <div class="p-body"><div class="p-body-inner">
+    <div class="p-body" id="paper-body-3"><div class="p-body-inner">
       <p class="p-abstract">This paper examines how prosocial motivations shape lying behavior in a strategic setting where two players privately observe and report a random draw. I develop a theoretical model predicting that individuals will lie less when others can lie on their behalf (<em>strategic substitution</em>), but more when their dishonesty generates positive externalities (<em>prosocial lying</em>). To test these predictions, I design a laboratory experiment using a two-player mind game in which both players benefit if at least one reports a match. Four treatments isolate the roles of strategic avoidance and prosocial incentives. The results show that prosocial motives outweigh lying aversion: participants lie significantly more when their dishonesty benefits others, even when they could avoid lying costs by allowing their partner to lie. These findings suggest that prosocial preferences can substantially offset the psychological costs of lying, <em>but only when individuals’ actions are instrumental in producing gains for others</em>.</p>
       <div class="p-links">
         <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AF1144E0AC83BD426B385F60FB9786C8/S1386415726100611a.pdf/impact_of_lying_aversion_and_prosocial_lies_on_cheating.pdf">Published Paper <span>↗</span></a>
@@ -491,13 +525,13 @@
     <div class="p-head">
       <span class="p-num">•</span>
       <div>
-        <div class="p-title">Academic exam periods and ultra-processed food consumption: evidence from supermarket transactions in a Colombian university</div>
+        <h4 class="p-title"><button class="p-trigger" type="button" aria-expanded="false" aria-controls="paper-body-4">Academic exam periods and ultra-processed food consumption: evidence from supermarket transactions in a Colombian university</button></h4>
         <div class="p-hook">Exam stress shows up in students' real supermarket purchases.</div>
       </div>
       <div class="p-meta"><span class="year">2026</span><span class="venue">Frontiers in Psychology</span></div>
       <div class="p-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2v8M2 6h8"></path></svg></div>
     </div>
-    <div class="p-body"><div class="p-body-inner">
+    <div class="p-body" id="paper-body-4"><div class="p-body-inner">
       <p class="p-authors">with Neha Khandpur, Laura Guerrero Sánchez, Juan Carlos Londoño Roldan &amp; Jeremy C. Young</p>
       <p class="p-abstract">Academic stress can change eating behavior and often leads to higher consumption of unhealthy foods. Using point-of-sale transaction data from a university supermarket in Colombia — objective purchases rather than self-reports — we estimate a difference-in-differences design with students as the treatment group and university staff as the control. During exam weeks, students <em>increase their purchases of ultra-processed foods by 12.9 percent</em> relative to non-exam periods (p &lt; 0.05), while no significant changes appear among non-students. The results provide causal evidence that exam-related stress or time constraints raise demand for ready-to-heat, ultra-processed foods, and reveal clear temporal patterns with relevant implications for campus nutrition policies and stress-management interventions.</p>
       <div class="p-links"><a href="https://doi.org/10.3389/fpsyg.2025.1726856">Published Paper <span>↗</span></a></div>
@@ -509,13 +543,13 @@
     <div class="p-head">
       <span class="p-num">•</span>
       <div>
-        <div class="p-title">Eliciting dishonesty in online experiments: observed vs. mind cheating games</div>
+        <h4 class="p-title"><button class="p-trigger" type="button" aria-expanded="false" aria-controls="paper-body-5">Eliciting dishonesty in online experiments: observed vs. mind cheating games</button></h4>
         <div class="p-hook">Making lies unidentifiable at the individual level.</div>
       </div>
       <div class="p-meta"><span class="year">2024</span><span class="venue">J. Econ. Psychology</span></div>
       <div class="p-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2v8M2 6h8"></path></svg></div>
     </div>
-    <div class="p-body"><div class="p-body-inner">
+    <div class="p-body" id="paper-body-5"><div class="p-body-inner">
       <p class="p-abstract">I compare two ways of eliciting cheating behavior in online experiments: an <em>Observed-Cheating Game</em> with on-screen random draws, and a <em>Mind-Cheating Game</em> where participants choose a color in their minds and then randomly draw from ten boxes with question marks. Observed online games are more likely to yield non-significant treatment differences because the effect of observability is particularly strong. Mind games solve the most prominent problems for eliciting lying by making lies unidentifiable at the individual level — and are easily implemented online or in the field.</p>
       <div class="p-links"><a href="https://www.sciencedirect.com/science/article/pii/S0167487024000230">Published Paper <span>↗</span></a></div>
       </div>
@@ -526,13 +560,13 @@
     <div class="p-head">
       <span class="p-num">•</span>
       <div>
-        <div class="p-title">Observability and lying</div>
+        <h4 class="p-title"><button class="p-trigger" type="button" aria-expanded="false" aria-controls="paper-body-6">Observability and lying</button></h4>
         <div class="p-hook">Covered in <i>Psychology Today</i>.</div>
       </div>
       <div class="p-meta"><span class="year">2021</span><span class="venue">JEBO</span></div>
       <div class="p-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2v8M2 6h8"></path></svg></div>
     </div>
-    <div class="p-body"><div class="p-body-inner">
+    <div class="p-body" id="paper-body-6"><div class="p-body-inner">
       <p class="p-authors">with Tilman Fries, Uri Gneezy &amp; Agne Kajackaite</p>
       <p class="p-abstract">Participants in a cheating game draw a random number and report any number they wish, receiving a monetary payoff based only on the report. We study how reports depend on the observability of both the random draw and the report. Increasing the observability of the random draw <em>decreases cheating</em>; increasing the anonymity of reports does not affect average reports.</p>
       <div class="p-links">
@@ -547,19 +581,19 @@
     <div class="p-head">
       <span class="p-num">•</span>
       <div>
-        <div class="p-title">Because I (don't) deserve it: Entitlement and lying behavior</div>
+        <h4 class="p-title"><button class="p-trigger" type="button" aria-expanded="false" aria-controls="paper-body-7">Because I (don't) deserve it: Entitlement and lying behavior</button></h4>
         <div class="p-hook">Deservingness influences lying, in an intuitive direction.</div>
       </div>
       <div class="p-meta"><span class="year">2021</span><span class="venue">JEBO</span></div>
       <div class="p-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2v8M2 6h8"></path></svg></div>
     </div>
-    <div class="p-body"><div class="p-body-inner">
+    <div class="p-body" id="paper-body-7"><div class="p-body-inner">
       <p class="p-authors">with Tilman Fries</p>
       <p class="p-abstract">We study the effect of entitlement on willingness to lie. A model predicts that individuals who feel more entitled are <em>encouraged</em> to lie while others are discouraged. In a lab experiment, when performance determines income, those who earn less money lie less than those who earn more. We find no differences when endowments are windfall.</p>
       <div class="p-links">
         <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3564587">Working Paper</a>
         <a href="https://www.sciencedirect.com/science/article/abs/pii/S0167268121001013">Published Paper <span>↗</span></a>
-        <a href="https://wzb.eu/en/research/markets-and-choice/insights/insights-by-bse-researchers/how-does-entitlement-affect-honesty">Summary</a>
+        <a href="https://berlinschoolofeconomics.de/insight/how-does-entitlement-affect-honesty">Summary</a>
       </div>
       </div>
     </div>
@@ -569,13 +603,13 @@
     <div class="p-head">
       <span class="p-num">•</span>
       <div>
-        <div class="p-title">The limits of transparency in reducing corruption</div>
+        <h4 class="p-title"><button class="p-trigger" type="button" aria-expanded="false" aria-controls="paper-body-8">The limits of transparency in reducing corruption</button></h4>
         <div class="p-hook">Transparency deters embezzlement, not bribery.</div>
       </div>
       <div class="p-meta"><span class="year">2021</span><span class="venue">J. Behav. &amp; Exp. Econ.</span></div>
       <div class="p-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2v8M2 6h8"></path></svg></div>
     </div>
-    <div class="p-body"><div class="p-body-inner">
+    <div class="p-body" id="paper-body-8"><div class="p-body-inner">
       <p class="p-authors">with Manuel Muñoz-Herrera &amp; Luis Palacio</p>
       <p class="p-abstract">Does transparency — information precision on budget size — deter embezzlement and bribery when they co-occur? Transparency <em>decreases embezzlement</em> but has no significant effect on bribery. Resource managers strategically use uncertainty on the available budget in their favor, acting as if low public investment rates were a consequence of bad luck rather than misappropriation.</p>
       <div class="p-links">
@@ -586,18 +620,18 @@
     </div>
   </article>
 
-  <div class="group-sep"><span>Work in Progress</span></div>
+  <h3 class="group-sep">Work in Progress</h3>
   <article class="paper">
     <div class="p-head">
       <span class="p-num">•</span>
       <div>
-        <div class="p-title">Noise annoys: the effect of noise on cognitive performance</div>
+        <h4 class="p-title"><button class="p-trigger" type="button" aria-expanded="false" aria-controls="paper-body-9">Noise annoys: the effect of noise on cognitive performance</button></h4>
         <div class="p-hook">Human noise hurts memory and mood; machine noise mostly just annoys.</div>
       </div>
       <div class="p-meta"><span class="year">2026</span><span class="venue">Finishing first draft</span><span>Lab experiment</span></div>
       <div class="p-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2v8M2 6h8"></path></svg></div>
     </div>
-    <div class="p-body"><div class="p-body-inner">
+    <div class="p-body" id="paper-body-9"><div class="p-body-inner">
       <p class="p-authors">with Uri Gneezy &amp; Agne Kajackaite</p>
       <p class="p-abstract">This paper examines the effect of noise on cognitive performance using two controlled laboratory experiments (N = 929). Participants complete memory, counting, and cognitive reflection tasks under three conditions: silence (baseline), human noise (e.g., typing, snacking, phone notifications), and intermittent machine-generated noise (air conditioning). We find that noise reduces performance on memory tasks and negatively affects mood and willingness to participate in future experiments. While both human and machine noise have similar detrimental effects on mood and willingness to participate, <em>human noise has significant negative effects on performance, whereas machine-generated noise has rather marginal effects</em>. These findings suggest that workplace noise may generate previously unanticipated productivity losses, reduce worker satisfaction, and decrease willingness to work in such environments.</p>
       </div>
@@ -608,7 +642,7 @@
     <div class="p-head">
       <span class="p-num">•</span>
       <div>
-        <div class="p-title">Cheap talk and honesty</div>
+        <h4 class="p-title">Cheap talk and honesty</h4>
         <div class="p-hook">with Tilman Fries · data collected.</div>
       </div>
       <div class="p-meta"><span class="year">TBA</span><span class="venue">Data collected</span></div>
@@ -693,15 +727,16 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer id="contact">
   <div class="section-label">Contact<span class="line"></span></div>
-  <h2 class="foot-head">Open to <em>collaboration</em>, invited talks and student inquiries. Reach out at <a href="mailto:daniel.parra.carreno@gmail.com">daniel.parra.carreno<em>@</em>gmail.com</a>.</h2>
+  <h2 class="foot-head">Open to <em>collaboration</em>, invited talks and student inquiries. Reach out at <a href="mailto:daniel.parra.carreno@gmail.com">daniel.parra.carreno<wbr><em>@</em>gmail.com</a>.</h2>
 
   <div class="foot-grid">
     <a href="mailto:daniel.parra.carreno@gmail.com">
       <span class="label">Email</span>
-      <span class="value">daniel.parra.carreno@gmail.com<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l6-6M4 3h5v5"></path></svg></span>
+      <span class="value"><span>daniel.parra.carreno<wbr>@gmail.com</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l6-6M4 3h5v5"></path></svg></span>
     </a>
     <a href="https://twitter.com/Danielf_Parra">
       <span class="label">Twitter</span>
@@ -723,24 +758,13 @@
 </footer>
 
 <script>
-  // Expandable papers: make the head a keyboard-operable toggle (Enter/Space),
-  // expose state to assistive tech, and keep body clicks (links) from toggling.
-  document.querySelectorAll('.paper:not(.static)').forEach((article, i)=>{
-    const head = article.querySelector('.p-head');
-    const body = article.querySelector('.p-body');
-    if(!head) return;
-    if(body && !body.id){ body.id = 'paper-body-' + (i + 1); head.setAttribute('aria-controls', body.id); }
-    head.setAttribute('role','button');
-    head.setAttribute('tabindex','0');
-    head.setAttribute('aria-expanded','false');
-    const toggle = ()=>{
-      const open = !article.classList.contains('open');
-      article.classList.toggle('open', open);
-      head.setAttribute('aria-expanded', open ? 'true' : 'false');
-    };
-    head.addEventListener('click', toggle);
-    head.addEventListener('keydown', e=>{
-      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+  // Expandable papers: the title button handles keyboard and state; its clicks bubble
+  // to the head, so the whole row stays clickable with a single listener.
+  document.querySelectorAll('.paper:not(.static)').forEach(article=>{
+    const trigger = article.querySelector('.p-trigger');
+    article.querySelector('.p-head').addEventListener('click', ()=>{
+      const open = article.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
 
@@ -769,18 +793,18 @@
   },{rootMargin:'-40% 0px -55% 0px'});
   sections.forEach(s=>io.observe(s));
 
-  // smooth anchor
-  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  // In-page anchors: CSS scroll-behavior sets the motion; the skip link stays native so it moves focus
+  document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(a=>{
     a.addEventListener('click', e=>{
       const id = a.getAttribute('href').slice(1);
       const el = document.getElementById(id);
-      if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'','#'+id); }
+      if(el){ e.preventDefault(); el.scrollIntoView({block:'start'}); history.replaceState(null,'','#'+id); }
     });
   });
 
   // Mobile menu: toggle the nav panel, sync aria, close on selection / desktop resize
   const navToggle = document.querySelector('.nav-toggle');
-  const closeMenu = ()=>{ navEl.classList.remove('menu-open'); if(navToggle) navToggle.setAttribute('aria-expanded','false'); };
+  const closeMenu = ()=>{ navEl.classList.remove('menu-open'); if(navToggle){ navToggle.setAttribute('aria-expanded','false'); navToggle.setAttribute('aria-label','Open menu'); } };
   if(navToggle){
     navToggle.addEventListener('click', ()=>{
       const open = navEl.classList.toggle('menu-open');
@@ -801,8 +825,9 @@
     const open = document.querySelector('.paper.open');
     if(open){
       open.classList.remove('open');
-      const head = open.querySelector('.p-head');
-      if(head){ head.setAttribute('aria-expanded','false'); head.focus(); }
+      const trigger = open.querySelector('.p-trigger');
+      trigger.setAttribute('aria-expanded','false');
+      trigger.focus();
     }
   });
 </script>
