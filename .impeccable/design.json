@@ -54,7 +54,7 @@
       "display": { "displayName": "Display", "purpose": "Hero name only; rises in line-by-line on load." },
       "headline": { "displayName": "Headline", "purpose": "Section openers (h2); one mint weight-300 word per set." },
       "title": { "displayName": "Title", "purpose": "Paper titles, method/CV headings; shifts to mint on hover." },
-      "body": { "displayName": "Body", "purpose": "Inter prose; ledes step up to 17-19px; abstracts cap 65-75ch." },
+      "body": { "displayName": "Body", "purpose": "Inter prose; ledes 18px, hooks 14px; abstracts 16px, cap 65-75ch (600px)." },
       "label": { "displayName": "Label", "purpose": "Mono eyebrows, meta, captions, button text." }
     },
     "shadows": [
@@ -64,6 +64,7 @@
       { "name": "ease-out", "value": "cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "The single decelerating curve for entrances and state transitions. No bounce, no elastic." }
     ],
     "breakpoints": [
+      { "name": "compact-nav", "value": "1100px" },
       { "name": "mobile", "value": "960px" },
       { "name": "phone", "value": "640px" },
       { "name": "narrowest", "value": "350px" }
@@ -98,9 +99,9 @@
       "name": "Chip",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Topic / keyword label with a leading dot; not interactive, so no hover state.",
+      "description": "Topic / keyword label with a leading dot and no border; not interactive, so no hover state.",
       "html": "<span class=\"ds-chip\">Lying &amp; dishonesty</span>",
-      "css": ".ds-chip{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;padding:7px 13px;border:1px solid #ebe9e22e;border-radius:100px;color:#a8a69d;letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px}.ds-chip::before{content:'';width:5px;height:5px;border-radius:50%;background:#7d7a71}"
+      "css": ".ds-chip{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:#a8a69d;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}.ds-chip::before{content:'';width:5px;height:5px;border-radius:50%;background:#7d7a71}"
     },
     {
       "name": "Nav Link",

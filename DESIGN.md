@@ -44,6 +44,51 @@ typography:
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.14em"
+  closing:
+    fontFamily: "Google Sans Flex, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(30px, 4vw, 54px)"
+    fontWeight: 500
+    lineHeight: 1.1
+  role:
+    fontFamily: "Google Sans Flex, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(22px, 2.4vw, 32px)"
+    fontWeight: 500
+    lineHeight: 1.2
+  column:
+    fontFamily: "Google Sans Flex, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "32px"
+    fontWeight: 500
+    lineHeight: 1.55
+  entry:
+    fontFamily: "Google Sans Flex, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 500
+    lineHeight: 1.25
+  lede:
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.6
+  abstract:
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.75
+  small:
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.5
+  control:
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.55
+  nav:
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.55
 rounded:
   sm: "2px"
   pill: "100px"
@@ -77,7 +122,7 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.ink-muted}"
     rounded: "{rounded.pill}"
-    padding: "7px 13px"
+    padding: "0"
 ---
 
 # Design System: Daniel F. Parra
@@ -171,10 +216,12 @@ emphasis move. The CSS token is still named `--serif`; the face is not a serif.
   Section openers (`h2`). One emphasized word per headline set in weight 300 + mint.
 - **Title** (500, 26px, line-height 1.2, tracking -0.02em): Paper titles, method
   and CV-column headings. Shifts to mint on hover/open.
-- **Body** (400, 15px, line-height 1.55): Default prose. Ledes step up to 17–19px.
-  Abstracts cap around 65–75ch (`max-width` ~820px).
+- **Body** (400, 15px, line-height 1.55): Default prose. Ledes are 18px,
+  hooks 14px, authors 13px. Abstracts are 16px and cap at 65–75ch (`max-width: 600px`).
 - **Label** (500, 11px, tracking 0.14–0.18em, UPPERCASE): Mono eyebrows,
-  meta, captions, button text. Short strings only.
+  meta, captions, button text. Short strings only. 11px is the floor; nothing goes smaller.
+- **Full ramp:** 11, 12, 13, 14, 15, 16, 18, 20, 26, 32px, plus the fluid display sizes.
+  Use one of these before adding a new size.
 
 ### Named Rules
 **The Mint Emphasis Rule.** Emphasis inside display headings and abstracts is done by
@@ -189,8 +236,7 @@ Never set a sentence or an abstract in Geist Mono.
 Flat by doctrine. There are no drop shadows on surfaces, cards, or buttons. Depth is
 built from three tonal near-blacks (Page → Surface → Surface Raised) and hairline
 rules, the way entries are separated on ruled paper. The only `box-shadow` in the
-system is the soft mint **glow** on the live brand dot and the expanding pulse ring
-on the hero kicker — light, not lift.
+system is the soft mint **glow** on the live brand dot — light, not lift.
 
 ### Named Rules
 **The No-Lift Rule.** Surfaces never cast a shadow to fake height. If something
@@ -212,8 +258,8 @@ with motion or the mint, and pressables confirm the press.
   feedback. Transitions name their properties (`transform, background, …`), never `all`.
 
 ### Chips / Pills
-- **Style:** Transparent, Rule Strong hairline border, Muted Ink mono text, pill
-  shape, with a tiny leading dot.
+- **Style:** Hero topic chips are plain Muted Ink mono text with a tiny leading dot and
+  no border, so they never read as buttons. Skill pills in the CV keep the hairline pill.
 - **State:** None. Chips and pills are labels, not controls, so they do not react to
   hover. If one becomes a link, give it the mint hover then.
 
@@ -223,7 +269,7 @@ with motion or the mint, and pressables confirm the press.
   ground as gridlines). Hover steps a method tile up to Surface.
 - **Shadow Strategy:** None. See Elevation.
 - **Border:** Hairline (Rule / Rule Strong) only.
-- **Internal Padding:** `40px 32px` for method tiles; `18–28px` for meta and footer cells.
+- **Internal Padding:** `40px 32px` for method tiles; `28px 24px` for footer cells.
 
 ### Navigation
 - **Style:** Fixed top bar, `backdrop-filter: blur(20px)` over a 70% Page Black mix,
@@ -231,23 +277,28 @@ with motion or the mint, and pressables confirm the press.
 - **Links:** Mono 12px, Muted Ink, pill-shaped; hover/active fill to Surface and the
   active link grows a Signal Mint dot before its label. Driven by a scroll-spy
   `IntersectionObserver`. Below 960px they collapse into a menu button.
-- **Phones:** At 640px and below the brand subtitle is hidden so the bar keeps one row;
-  at 350px and below the CTA is hidden too (Contact stays in the menu).
+- **Narrow screens:** At 1100px and below the brand subtitle is hidden so the bar keeps one
+  row; at 350px and below the CTA is hidden too (Contact stays in the menu).
 
 ### Responsive & Touch
-- **Breakpoints:** 960px (single column, menu button), 640px (one contact card per
-  row, email breaks before the `@`), 350px (narrowest header).
+- **Breakpoints:** 1100px (no brand subtitle), 960px (single column, menu button, portrait
+  beside the name), 640px (one contact card per
+  row, email breaks before the `@`), 350px (narrowest header, 56px name).
+- **Contact cards:** five cards fill every row: three over two on desktop, one over two
+  pairs at 960px and below, stacked at 640px. Rework the spans if the count changes.
 - **Touch targets:** 44px minimum for the nav CTA, menu button and paper links at 960px
   and below, or on any coarse pointer.
 
 ### Research Paper (signature component)
 The defining pattern: each paper is a row that **unfolds** to its abstract. Closed,
-it shows a bullet, title, hook, venue/year, and a `+` toggle. On open it animates via
+it shows title, hook, authors, full venue name and year, and a `+` toggle. On open it animates via
 `grid-template-rows: 0fr → 1fr` (true-height, GPU-friendly — never `max-height`),
 a Signal Mint scale-bar grows down the left edge (`transform: scaleY`), and the `+`
 rotates 45° into a `×`. The title is an `h4` holding the real `<button>` that carries
 `aria-expanded`; the whole row is clickable. Closed bodies are `visibility: hidden`
-so their links stay out of the tab order. This is the system's thesis in one component: a curated
+so their links stay out of the tab order. Each paper has a permanent `id` that opens it from
+a link (`#observability`); do not rename these. Open papers offer "Copy link" and, once
+published, "Copy BibTeX". This is the system's thesis in one component: a curated
 specimen that invites a closer look.
 
 ## 6. Do's and Don'ts
